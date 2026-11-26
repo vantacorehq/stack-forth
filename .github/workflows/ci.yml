@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    name: gforth test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install gforth
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gforth
+
+      - name: Run interpreter
+        run: |
+          gforth stack.fs -e bye
+
+      - name: Verify expected output
+        run: |
+          gforth stack.fs -e bye 2>&1 | tee /tmp/out.txt
+          grep -q "stack-forth ready" /tmp/out.txt
+          grep -q "5 SQUARE = 25" /tmp/out.txt
+          grep -q "3 CUBE   = 27" /tmp/out.txt
+          grep -q "hash =" /tmp/out.txt
