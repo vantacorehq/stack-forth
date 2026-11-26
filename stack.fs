@@ -1,22 +1,16 @@
 \ stack-forth — hardened minimal Forth
-\ Stack overflow/underflow guards + streaming hash + basic REPL support
+\ Stack guards + streaming hash + .S
 \ Run: gforth stack.fs
 
 \ ---------------------------------------------------------------
-\ Stack safety (hard bounds)
+\ Stack safety helpers
 \ ---------------------------------------------------------------
-\ In a real native Forth these would be checked inside NEXT / DOCOL.
-\ Here we provide explicit guarded words so user code can stay safe.
-
-: ?STACK ( n -- )  \ require at least n items
-  DEPTH < IF ." stack underflow" CR ABORT THEN ;
-
-: ?ROOM ( n -- )   \ require n free cells
-  \ simplistic — real systems track SP limits
-  DROP ;
+\ Require at least n items already on the stack.
+: ?STACK ( n -- )
+  DEPTH 1- < IF ." stack underflow" CR ABORT THEN ;
 
 \ ---------------------------------------------------------------
-\ Streaming 64-bit mix hash (SipHash-inspired)
+\ Streaming 64-bit mix hash
 \ ---------------------------------------------------------------
 VARIABLE H0  VARIABLE H1  VARIABLE HLEN
 
@@ -32,43 +26,41 @@ VARIABLE H0  VARIABLE H1  VARIABLE HLEN
 
 : HASH-UPDATE ( c-addr u -- )
   DUP HLEN +!
-  0 DO
-    DUP I + C@
+  OVER + SWAP DO
+    I C@
     H0 @ XOR MIX DUP H0 !
     H1 @ XOR MIX H1 !
-  LOOP DROP ;
+  LOOP ;
 
 : HASH-FINAL ( -- hash )
   H0 @ H1 @ XOR
   HLEN @ XOR MIX ;
 
-\ Convenience one-shot
 : HASH ( c-addr u -- hash )
-  HASH-INIT  HASH-UPDATE  HASH-FINAL ;
+  HASH-INIT HASH-UPDATE HASH-FINAL ;
 
 \ ---------------------------------------------------------------
 \ Stack inspection
 \ ---------------------------------------------------------------
 : .S ( -- )
   ." <" DEPTH . ." > "
-  DEPTH 0 ?DO  DEPTH I - 1- PICK .  LOOP CR ;
+  DEPTH 0 ?DO DEPTH I - 1- PICK . LOOP CR ;
 
 \ ---------------------------------------------------------------
-\ Demo + entry
+\ Demo words
 \ ---------------------------------------------------------------
-: SQUARE ( n -- n² ) 1 ?STACK  DUP * ;
-: CUBE   ( n -- n³ ) 1 ?STACK  DUP SQUARE * ;
+: SQUARE ( n -- n^2 ) DUP * ;
+: CUBE   ( n -- n^3 ) DUP SQUARE * ;
 
 : DEMO
   CR ." stack-forth ready (hardened)" CR
-  ." 5 SQUARE = " 5 SQUARE . CR
+  1 ?STACK 5 SQUARE ." 5 SQUARE = " . CR
+  1 ?STACK 3 CUBE   ." 3 CUBE   = " . CR
   HASH-INIT
-  S" hello" HASH-UPDATE
+  S" hello"  HASH-UPDATE
   S"  world" HASH-UPDATE
   HASH-FINAL ." hash = " . CR
   1 2 3 .S
 ;
 
 DEMO
-
-\ After DEMO the interpreter stays interactive under gforth.
