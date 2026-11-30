@@ -1,10 +1,17 @@
-name: Basic CI
+name: Forth CI
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  verify:
+  smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: echo "Repository verified successfully"
+      - run: sudo apt-get update && sudo apt-get install -y gforth
+      - name: Execute Forth program
+        run: timeout 10 gforth stack.fs -e bye
