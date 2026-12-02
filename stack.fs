@@ -27,7 +27,7 @@ VARIABLE H0  VARIABLE H1  VARIABLE HLEN
 
 : HASH-UPDATE ( c-addr u -- )
   DUP HLEN +!
-  OVER + SWAP DO
+  OVER + SWAP ?DO
     I C@
     H0 @ XOR MIX DUP H0 !
     H1 @ XOR MIX H1 !
