@@ -62,6 +62,7 @@ VARIABLE H0  VARIABLE H1  VARIABLE HLEN
   S" hello"  HASH-UPDATE
   S"  world" HASH-UPDATE
   HASH-FINAL ." hash = " . CR
+  HASH-INIT S" " HASH-UPDATE HASH-FINAL ." empty hash = " . CR
   1 2 3 .S
 ;
 
