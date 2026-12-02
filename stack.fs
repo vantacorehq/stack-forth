@@ -7,7 +7,8 @@
 \ ---------------------------------------------------------------
 \ Require at least n items already on the stack.
 : ?STACK ( n -- )
-  DEPTH 1- < IF ." stack underflow" CR ABORT THEN ;
+  DUP 0< IF DROP ." invalid stack requirement" CR ABORT THEN
+  DEPTH 1- > IF ." stack underflow" CR ABORT THEN ;
 
 \ ---------------------------------------------------------------
 \ Streaming 64-bit mix hash
@@ -54,6 +55,7 @@ VARIABLE H0  VARIABLE H1  VARIABLE HLEN
 
 : DEMO
   CR ." stack-forth ready (hardened)" CR
+  10 20 30 1 ?STACK DROP DROP DROP
   1 ?STACK 5 SQUARE ." 5 SQUARE = " . CR
   1 ?STACK 3 CUBE   ." 3 CUBE   = " . CR
   HASH-INIT
