@@ -22,6 +22,10 @@
 - **REPL + script mode**
 - Basic arithmetic, stack words, colon definitions.
 
+## Hash security
+
+The streaming `HASH-*` words use a small custom 64-bit mixer. It is not a cryptographic hash, SipHash, MAC, or password hash. Do not use it for authentication, signatures, key derivation, or integrity protection.
+
 ## Run
 
 ```bash
