@@ -56,8 +56,8 @@ VARIABLE H0  VARIABLE H1  VARIABLE HLEN
 : DEMO
   CR ." stack-forth ready (hardened)" CR
   10 20 30 1 ?STACK DROP DROP DROP
-  1 ?STACK 5 SQUARE ." 5 SQUARE = " . CR
-  1 ?STACK 3 CUBE   ." 3 CUBE   = " . CR
+  5 1 ?STACK SQUARE ." 5 SQUARE = " . CR
+  3 1 ?STACK CUBE   ." 3 CUBE   = " . CR
   HASH-INIT
   S" hello"  HASH-UPDATE
   S"  world" HASH-UPDATE
