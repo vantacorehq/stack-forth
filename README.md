@@ -6,18 +6,18 @@
 
 # stack-forth
 
-**Hardened minimal Forth** with stack overflow/underflow protection, streaming hash, script loading and interactive REPL.
+**Minimal Forth helper layer** with an explicit stack-underflow precondition word, streaming demo mixer, script loading and interactive REPL.
 
 ## Why this is hardcore
 
-- Explicit data stack + return stack with hard bounds checks.
+- `?STACK` checks that a requested number of data-stack items is available before a word runs. The host Gforth interpreter remains responsible for its own stack-overflow handling.
 - Streaming hash API (`HASH-INIT` / `HASH-UPDATE` / `HASH-FINAL`) for large inputs.
 - Can run a `.fs` script from the command line or drop into a REPL with `.S` (show stack).
 - Single file, zero external dependencies.
 
 ## Features
 
-- **Stack guards** — any underflow / overflow raises a clear error instead of silent memory corruption.
+- **Stack precondition guard** — `?STACK` aborts when the requested number of data-stack items is unavailable; it is opt-in, not automatic instrumentation of every word.
 - **Streaming hash** — process data in chunks without holding the whole message in memory.
 - **REPL + script mode**
 - Basic arithmetic, stack words, colon definitions.
@@ -49,7 +49,7 @@ HASH-FINAL .          \ 64-bit hash
 
 | Property              | Guarantee                                      |
 |-----------------------|------------------------------------------------|
-| Stack safety          | Hard bounds checks, clear error codes          |
+| Stack safety          | Explicit, opt-in underflow precondition check   |
 | Hashing               | Streaming (INIT / UPDATE / FINAL)              |
 | Dependencies          | Zero                                           |
 | Interactivity         | Full REPL + `.S`                               |
