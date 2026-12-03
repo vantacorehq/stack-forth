@@ -15,3 +15,5 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y gforth
       - name: Execute Forth program
         run: timeout 10 gforth stack.fs -e bye
+      - name: Run regression tests
+        run: timeout 10 gforth tests/stack-test.fs
