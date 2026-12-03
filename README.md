@@ -10,14 +10,14 @@
 
 ## Why this is hardcore
 
-- `?STACK` consumes its requested count and checks that many data-stack items remain. It is opt-in, not automatic instrumentation of every word. The host Gforth interpreter remains responsible for its own stack-overflow handling.
+- `REQUIRE-STACK` consumes its requested count and checks that many data-stack items remain. It is opt-in, not automatic instrumentation of every word. The host Gforth interpreter remains responsible for its own stack-overflow handling.
 - Streaming hash API (`HASH-INIT` / `HASH-UPDATE` / `HASH-FINAL`) for large inputs.
-- Load the file with Gforth to run the demo, then use Gforth's REPL and the defined `.S` word to inspect the stack.
+- Load the file with Gforth to run the demo, then use Gforth's REPL and the defined `.STACK` word to inspect the stack.
 - Single file, zero external dependencies.
 
 ## Features
 
-- **Stack precondition guard** — `?STACK` consumes its count and aborts when that many data-stack items are unavailable; it is opt-in, not automatic instrumentation of every word.
+- **Stack precondition guard** — `REQUIRE-STACK` consumes its count and aborts when that many data-stack items are unavailable; it is opt-in, not automatic instrumentation of every word.
 - **Streaming hash** — process data in chunks without holding the whole message in memory.
 - **Gforth script + interactive session** — the host interpreter provides both
 - Basic arithmetic, stack words, colon definitions.
