@@ -14,5 +14,15 @@ include ../stack.fs
   DEPTH 0= 0= ABORT" REQUIRE-STACK left an extra stack item"
 ;
 
+: REQUIRE-STACK-UNDERFLOW-PROBE ( x -- ) 2 REQUIRE-STACK ;
+
+: TEST-REQUIRE-STACK-UNDERFLOW
+  123 ['] REQUIRE-STACK-UNDERFLOW-PROBE CATCH
+  0= ABORT" REQUIRE-STACK failed to detect underflow"
+  DROP
+  DEPTH 0= 0= ABORT" underflow test left stack data"
+;
+
 TEST-REQUIRE-STACK
+TEST-REQUIRE-STACK-UNDERFLOW
 ." stack-forth tests: ok" CR
