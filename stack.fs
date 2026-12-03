@@ -57,11 +57,17 @@ VARIABLE H0  VARIABLE H1  VARIABLE HLEN
 : DEMO
   CR ." stack-forth ready (hardened)" CR
   10 20 30 3 REQUIRE-STACK DROP DROP DROP
+  ." stage guards" CR
   5 1 REQUIRE-STACK SQUARE ." 5 SQUARE = " . CR
+  ." stage square" CR
   3 1 REQUIRE-STACK CUBE   ." 3 CUBE   = " . CR
+  ." stage cube" CR
   HASH-INIT
+  ." stage hash init" CR
   S" hello"  HASH-UPDATE
+  ." stage hash update 1" CR
   S"  world" HASH-UPDATE
+  ." stage hash update 2" CR
   HASH-FINAL ." hash = " . CR
   HASH-INIT S" " HASH-UPDATE HASH-FINAL ." empty hash = " . CR
   1 2 3 .STACK DROP DROP DROP
