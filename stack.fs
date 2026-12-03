@@ -8,7 +8,7 @@
 \ Require at least n items already on the stack.
 : REQUIRE-STACK ( n -- )
   DUP 0< IF DROP ." invalid stack requirement" CR ABORT THEN
-  >R DEPTH R> > IF ." stack underflow" CR ABORT THEN ;
+  >R DEPTH R> < IF ." stack underflow" CR ABORT THEN ;
 
 \ ---------------------------------------------------------------
 \ Streaming 64-bit mix hash
