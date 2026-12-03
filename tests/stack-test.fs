@@ -1,7 +1,7 @@
 \ Regression tests for stack.fs. Run from the repository root:
 \   gforth tests/stack-test.fs
 
-include stack.fs
+include ../stack.fs
 
 10 20 2 REQUIRE-STACK
 20 = 0= ABORT" REQUIRE-STACK changed the top data item"
