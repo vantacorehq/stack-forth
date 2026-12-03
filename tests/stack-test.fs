@@ -3,13 +3,13 @@
 
 include stack.fs
 
-10 20 2 ?STACK
-20 = 0= ABORT" ?STACK changed the top data item"
-10 = 0= ABORT" ?STACK changed the lower data item"
-DEPTH 0= 0= ABORT" ?STACK left its count on the stack"
+10 20 2 REQUIRE-STACK
+20 = 0= ABORT" REQUIRE-STACK changed the top data item"
+10 = 0= ABORT" REQUIRE-STACK changed the lower data item"
+DEPTH 0= 0= ABORT" REQUIRE-STACK left its count on the stack"
 
-123 1 ?STACK
-123 = 0= ABORT" ?STACK consumed or changed the guarded item"
-DEPTH 0= 0= ABORT" ?STACK left an extra stack item"
+123 1 REQUIRE-STACK
+123 = 0= ABORT" REQUIRE-STACK consumed or changed the guarded item"
+DEPTH 0= 0= ABORT" REQUIRE-STACK left an extra stack item"
 
 ." stack-forth tests: ok" CR
