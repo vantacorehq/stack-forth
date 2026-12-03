@@ -10,14 +10,14 @@
 
 ## Why this is hardcore
 
-- `?STACK` checks that a requested number of data-stack items is available before a word runs. The host Gforth interpreter remains responsible for its own stack-overflow handling.
+- `?STACK` consumes its requested count and checks that many data-stack items remain. It is opt-in, not automatic instrumentation of every word. The host Gforth interpreter remains responsible for its own stack-overflow handling.
 - Streaming hash API (`HASH-INIT` / `HASH-UPDATE` / `HASH-FINAL`) for large inputs.
 - Load the file with Gforth to run the demo, then use Gforth's REPL and the defined `.S` word to inspect the stack.
 - Single file, zero external dependencies.
 
 ## Features
 
-- **Stack precondition guard** — `?STACK` aborts when the requested number of data-stack items is unavailable; it is opt-in, not automatic instrumentation of every word.
+- **Stack precondition guard** — `?STACK` consumes its count and aborts when that many data-stack items are unavailable; it is opt-in, not automatic instrumentation of every word.
 - **Streaming hash** — process data in chunks without holding the whole message in memory.
 - **Gforth script + interactive session** — the host interpreter provides both
 - Basic arithmetic, stack words, colon definitions.
@@ -26,11 +26,12 @@
 
 The streaming `HASH-*` words use a small custom 64-bit mixer. It is not a cryptographic hash, SipHash, MAC, or password hash. Do not use it for authentication, signatures, key derivation, or integrity protection.
 
-## Run
+## Run and test
 
 ```bash
 gforth stack.fs                  # interactive REPL
 gforth stack.fs my-script.fs     # run a script then exit
+gforth tests/stack-test.fs       # regression tests
 ```
 
 ## Example
