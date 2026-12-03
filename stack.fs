@@ -6,7 +6,7 @@
 \ Stack safety helpers
 \ ---------------------------------------------------------------
 \ Require at least n items already on the stack.
-: ?STACK ( n -- )
+: REQUIRE-STACK ( n -- )
   DUP 0< IF DROP ." invalid stack requirement" CR ABORT THEN
   DEPTH 1- > IF DROP ." stack underflow" CR ABORT THEN
   DROP ;
@@ -38,13 +38,13 @@ VARIABLE H0  VARIABLE H1  VARIABLE HLEN
   H0 @ H1 @ XOR
   HLEN @ XOR MIX ;
 
-: HASH ( c-addr u -- hash )
+: MIX-HASH ( c-addr u -- hash )
   HASH-INIT HASH-UPDATE HASH-FINAL ;
 
 \ ---------------------------------------------------------------
 \ Stack inspection
 \ ---------------------------------------------------------------
-: .S ( -- )
+: .STACK ( -- )
   ." <" DEPTH . ." > "
   DEPTH 0 ?DO DEPTH I - 1- PICK . LOOP CR ;
 
@@ -56,15 +56,15 @@ VARIABLE H0  VARIABLE H1  VARIABLE HLEN
 
 : DEMO
   CR ." stack-forth ready (hardened)" CR
-  10 20 30 3 ?STACK DROP DROP DROP
-  5 1 ?STACK SQUARE ." 5 SQUARE = " . CR
-  3 1 ?STACK CUBE   ." 3 CUBE   = " . CR
+  10 20 30 3 REQUIRE-STACK DROP DROP DROP
+  5 1 REQUIRE-STACK SQUARE ." 5 SQUARE = " . CR
+  3 1 REQUIRE-STACK CUBE   ." 3 CUBE   = " . CR
   HASH-INIT
   S" hello"  HASH-UPDATE
   S"  world" HASH-UPDATE
   HASH-FINAL ." hash = " . CR
   HASH-INIT S" " HASH-UPDATE HASH-FINAL ." empty hash = " . CR
-  1 2 3 .S DROP DROP DROP
+  1 2 3 .STACK DROP DROP DROP
 ;
 
 DEMO
